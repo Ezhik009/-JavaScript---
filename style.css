@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f4f5f7;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+/* Шапка сайта */
+.header {
+    background-color: #ffffff;
+    padding: 20px 40px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.favorites-counter {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Основной контейнер */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Панель фильтра */
+.filter-bar {
+    margin-bottom: 24px;
+}
+
+.filter-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Сообщение о пустом избранном */
+#favorites-empty {
+    text-align: center;
+    font-size: 18px;
+    color: #6b7280;
+    padding: 40px 0;
+}
+
+/* Сетка каталога */
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Карточка товара */
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Обязательное правило из Шага 5 для скрытия карточек */
+.product-card[hidden] {
+    display: none;
+}
+
+.product-card h3 {
+    font-size: 18px;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Кнопка с сердечком */
+.favorite-button {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #6b7280;
+    transition: transform 0.1s ease, color 0.15s ease;
+}
+
+.favorite-button:hover {
+    transform: scale(1.15);
+}
+
+/* Цвет активного сердечка из Шага 5 */
+.product-card.is-favorite .favorite-button {
+    color: #b42345;
+}
